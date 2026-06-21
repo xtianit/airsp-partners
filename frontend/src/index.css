@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-900: #0a1d2e;
+  --navy-800: #0f2942;
+  --navy-700: #1a4a7a;
+  --gold-500:  #f5c518;
+  --gold-400:  #fdd835;
+  --earth-600: #b45309;
+  --forest-600:#16a34a;
+  --text-primary:   #0a1d2e;
+  --text-secondary: #4a5568;
+  --bg-light: #f8fafc;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  color: var(--text-primary);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3,h4 { font-family: 'Playfair Display', Georgia, serif; }
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-gold-500 text-navy-900 font-semibold
+           px-6 py-3 rounded-lg hover:bg-gold-400 transition-all duration-200
+           shadow-md hover:shadow-lg active:scale-95;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-navy-800 text-white font-semibold
+           px-6 py-3 rounded-lg hover:bg-navy-700 transition-all duration-200
+           shadow-md hover:shadow-lg active:scale-95;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-navy-800 text-navy-800
+           font-semibold px-6 py-3 rounded-lg hover:bg-navy-800 hover:text-white
+           transition-all duration-200;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-gray-100
+           hover:shadow-md transition-shadow duration-200;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-200
+           focus:outline-none focus:ring-2 focus:ring-navy-700 focus:border-transparent
+           bg-white text-navy-900 font-body transition-all duration-150
+           placeholder:text-gray-400;
+  }
+  .section-tag {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-gold-500
+           bg-navy-900 px-3 py-1 rounded-full uppercase tracking-widest;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: var(--navy-700); border-radius: 4px; }
+
+/* Animation delays for staggered reveals */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Gradient text */
+.text-gradient {
+  background: linear-gradient(135deg, #f5c518, #d97706);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
